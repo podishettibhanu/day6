@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10141f">
+  <title>Fistful of Fate — Rock Paper Scissors</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Fistful of Fate home">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span>FISTFUL <span class="brand-light">OF FATE</span></span>
+      </a>
+      <span class="live-label"><span class="live-dot"></span> CAMERA-POWERED PLAY</span>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">THE CLASSIC, WITH A TWIST</p>
+      <h1>Show your hand.<br><span>Make your move.</span></h1>
+      <p class="intro-copy">Rock, paper, scissors — no buttons, just gestures. Make sure your hand is visible in the frame.</p>
+    </section>
+
+    <section class="arena" aria-label="Rock paper scissors game">
+      <div class="player-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">YOUR MOVE</p>
+            <h2>Player <span class="you-tag">YOU</span></h2>
+          </div>
+          <div class="score-box">
+            <span class="score-label">SCORE</span>
+            <span id="player-score" class="score">0</span>
+          </div>
+        </div>
+
+        <div class="camera-frame" id="camera-frame">
+          <video id="camera" playsinline muted></video>
+          <canvas id="overlay"></canvas>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <div class="camera-icon" aria-hidden="true">◎</div>
+            <span>Your camera view will appear here</span>
+          </div>
+          <div class="camera-badge"><span class="live-dot"></span><span id="camera-status">CAMERA OFF</span></div>
+          <div class="gesture-chip" id="gesture-chip" aria-live="polite">
+            <span class="gesture-chip-icon" id="gesture-icon">👋</span>
+            <span id="gesture-label">Waiting for hand</span>
+          </div>
+        </div>
+        <button class="camera-button" id="camera-button" type="button">
+          <span aria-hidden="true">◉</span> Enable camera
+        </button>
+        <p class="permission-note" id="permission-note">Your video stays on this device and is not recorded.</p>
+      </div>
+
+      <div class="versus" aria-hidden="true"><span>VS</span></div>
+
+      <div class="opponent-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">THE OPPONENT</p>
+            <h2>Computer <span class="cpu-tag">CPU</span></h2>
+          </div>
+          <div class="score-box">
+            <span class="score-label">SCORE</span>
+            <span id="computer-score" class="score">0</span>
+          </div>
+        </div>
+        <div class="opponent-stage">
+          <div class="opponent-orbit orbit-one"></div>
+          <div class="opponent-orbit orbit-two"></div>
+          <div class="opponent-emoji" id="computer-gesture" aria-live="polite">🤖</div>
+          <span class="opponent-caption" id="computer-caption">READY WHEN YOU ARE</span>
+        </div>
+        <div class="result-card" id="result-card" aria-live="polite">
+          <span class="result-sparkle" aria-hidden="true">✳</span>
+          <span id="round-result">Enable your camera to play</span>
+        </div>
+        <p class="round-cooldown" id="round-cooldown" hidden></p>
+      </div>
+    </section>
+
+    <section class="how-to" aria-label="How to play">
+      <div class="how-title"><span class="step-number">01</span><span>HOW TO PLAY</span></div>
+      <div class="gesture-guide">
+        <div class="guide-item"><span class="guide-emoji">✊</span><span>ROCK</span></div>
+        <span class="guide-divider">·</span>
+        <div class="guide-item"><span class="guide-emoji">✋</span><span>PAPER</span></div>
+        <span class="guide-divider">·</span>
+        <div class="guide-item"><span class="guide-emoji">✌️</span><span>SCISSORS</span></div>
+      </div>
+      <p class="how-hint">Hold your gesture steady to play. Rounds are spaced 5 seconds apart.</p>
+    </section>
+
+    <footer><span>ONE HAND. THREE MOVES. ENDLESS REMATCHES.</span><button id="reset-button" type="button">RESET SCORE ↺</button></footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+</html>

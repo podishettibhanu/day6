@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #10141f;
+  --panel: #171d2b;
+  --panel-light: #1d2535;
+  --text: #f5f4f0;
+  --muted: #9299a9;
+  --lime: #d3f36b;
+  --purple: #a898ff;
+  --line: rgba(255, 255, 255, .09);
+  font-family: "DM Sans", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(86, 95, 140, .12), transparent 48%),
+    var(--bg);
+  color: var(--text);
+}
+
+button { font: inherit; }
+
+.game-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+.topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+.brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; color: var(--bg); background: var(--lime); font-size: 20px; }
+.brand-light { color: var(--muted); font-weight: 500; }
+.live-label, .eyebrow, .panel-kicker, .score-label, .camera-badge, .opponent-caption, .how-title, .guide-item, footer { font-family: "DM Mono", monospace; letter-spacing: .1em; }
+.live-label { display: flex; align-items: center; gap: 9px; color: #b6bdcb; font-size: 10px; }
+.live-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px rgba(211, 243, 107, .5); }
+
+.intro { padding: 48px 0 32px; text-align: center; }
+.eyebrow { margin: 0 0 13px; color: var(--lime); font-size: 10px; }
+h1 { margin: 0; font-size: clamp(38px, 5.3vw, 61px); line-height: .99; letter-spacing: -.055em; font-weight: 700; }
+h1 span { color: var(--purple); }
+.intro-copy { max-width: 430px; margin: 16px auto 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+.arena { display: grid; grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr); align-items: center; gap: 23px; }
+.player-panel, .opponent-panel { min-width: 0; }
+.panel-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.panel-kicker { margin: 0 0 5px; color: var(--muted); font-size: 9px; }
+h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -.025em; }
+.you-tag, .cpu-tag { margin-left: 5px; padding: 3px 5px; border-radius: 4px; vertical-align: 2px; font: 9px "DM Mono", monospace; letter-spacing: .07em; }
+.you-tag { color: var(--lime); background: rgba(211, 243, 107, .12); }
+.cpu-tag { color: var(--purple); background: rgba(168, 152, 255, .13); }
+.score-box { display: flex; align-items: center; gap: 9px; }
+.score-label { color: var(--muted); font-size: 8px; }
+.score { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--line); border-radius: 9px; font-size: 15px; }
+
+.camera-frame, .opponent-stage { position: relative; overflow: hidden; aspect-ratio: 1.48; border: 1px solid var(--line); border-radius: 15px; background: #0c1019; }
+.camera-frame::after { position: absolute; z-index: 1; inset: 0; border: 1px solid rgba(255, 255, 255, .025); border-radius: inherit; content: ""; pointer-events: none; }
+#camera, #overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+#camera { object-fit: cover; transform: scaleX(-1); }
+#overlay { z-index: 1; transform: scaleX(-1); }
+.camera-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #858da0; font-size: 11px; }
+.camera-icon { color: #687087; font-size: 39px; line-height: 1; }
+.camera-badge { position: absolute; z-index: 2; top: 12px; left: 12px; display: flex; align-items: center; gap: 7px; padding: 6px 8px; border: 1px solid rgba(255,255,255,.09); border-radius: 6px; background: rgba(12, 16, 25, .75); color: #d4d7df; font-size: 8px; }
+.camera-badge .live-dot { width: 6px; height: 6px; flex-basis: 6px; background: #707789; box-shadow: none; }
+.camera-badge.is-live .live-dot { background: var(--lime); box-shadow: 0 0 8px rgba(211, 243, 107, .6); }
+.gesture-chip { position: absolute; z-index: 2; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 6px 11px; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; background: rgba(12, 16, 25, .83); color: #e6e8ed; font-size: 11px; }
+.gesture-chip-icon { font-size: 17px; }
+.camera-button { width: 100%; display: flex; justify-content: center; align-items: center; gap: 9px; margin-top: 12px; padding: 12px 16px; border: 0; border-radius: 9px; background: var(--lime); color: #161a12; font-size: 12px; font-weight: 700; cursor: pointer; transition: background .2s, transform .2s; }
+.camera-button:hover:not(:disabled) { background: #e1ff80; transform: translateY(-1px); }
+.camera-button:disabled { cursor: wait; opacity: .8; }
+.permission-note { margin: 9px 0 0; color: #757d8e; text-align: center; font-size: 10px; }
+
+.versus { display: grid; place-items: center; align-self: center; }
+.versus span { display: grid; place-items: center; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; color: #9198a9; background: #151a27; font: 11px "DM Mono", monospace; }
+.opponent-stage { display: flex; align-items: center; justify-content: center; background: radial-gradient(ellipse at center, #20253a 0%, #171b2a 50%, #111622 100%); }
+.opponent-orbit { position: absolute; width: 182px; height: 182px; border: 1px solid rgba(168, 152, 255, .1); border-radius: 50%; }
+.orbit-two { width: 132px; height: 132px; border-color: rgba(168, 152, 255, .12); }
+.opponent-emoji { z-index: 1; font-size: clamp(66px, 9vw, 92px); filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .3)); transition: transform .25s; }
+.opponent-emoji.pop { transform: scale(1.2) rotate(-8deg); }
+.opponent-caption { position: absolute; right: 0; bottom: 14px; left: 0; color: #8d92a8; text-align: center; font-size: 8px; }
+.result-card { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 47px; margin-top: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: #c3c6d0; text-align: center; font-size: 12px; }
+.result-sparkle { color: var(--purple); }
+.result-card.win { border-color: rgba(211, 243, 107, .28); color: var(--lime); }
+.result-card.lose { border-color: rgba(255, 128, 150, .25); color: #ff9aab; }
+.round-cooldown { margin: 6px 0 0; color: var(--muted); text-align: center; font-size: 10px; }
+
+.how-to { display: flex; align-items: center; gap: 26px; margin-top: 30px; padding: 17px 20px; border: 1px solid var(--line); border-radius: 12px; background: rgba(23, 29, 43, .75); }
+.how-title { display: flex; align-items: center; gap: 9px; color: #c3c7d2; white-space: nowrap; font-size: 9px; }
+.step-number { color: var(--lime); }
+.gesture-guide { display: flex; align-items: center; gap: 15px; }
+.guide-item { display: flex; align-items: center; gap: 7px; color: #c4c7d0; font-size: 9px; }
+.guide-emoji { font-size: 17px; }
+.guide-divider { color: #606778; }
+.how-hint { margin: 0 0 0 auto; color: var(--muted); font-size: 10px; text-align: right; }
+footer { display: flex; justify-content: space-between; align-items: center; margin-top: 27px; padding: 0 1px 24px; color: #6d7484; font-size: 8px; }
+footer button { padding: 6px 0 6px 10px; border: 0; background: transparent; color: #a7adbb; font: 9px "DM Mono", monospace; letter-spacing: .06em; cursor: pointer; }
+footer button:hover { color: var(--lime); }
+
+@media (max-width: 720px) {
+  .game-shell { width: min(540px, calc(100% - 32px)); }
+  .topbar { height: 68px; }
+  .intro { padding: 37px 0 27px; }
+  .arena { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); gap: 10px; }
+  .versus span { width: 32px; height: 32px; font-size: 9px; }
+  .camera-frame, .opponent-stage { aspect-ratio: .95; }
+  .panel-heading { align-items: flex-start; }
+  .score-box { gap: 5px; }
+  h2 { font-size: 15px; }
+  .score-label { display: none; }
+  .opponent-orbit { width: 125px; height: 125px; }
+  .orbit-two { width: 95px; height: 95px; }
+  .gesture-chip { right: 6px; bottom: 6px; gap: 5px; padding: 5px 7px; font-size: 9px; }
+  .camera-badge { top: 7px; left: 7px; padding: 5px 6px; font-size: 7px; }
+  .how-to { flex-wrap: wrap; gap: 14px 20px; padding: 15px; }
+  .how-hint { flex-basis: 100%; margin-left: 0; text-align: left; }
+}
+
+@media (max-width: 420px) {
+  .brand { gap: 7px; font-size: 12px; letter-spacing: .06em; }
+  .live-label { gap: 5px; font-size: 7px; letter-spacing: .03em; }
+  .arena { grid-template-columns: minmax(0, 1fr) 28px minmax(0, 1fr); gap: 7px; }
+  .versus span { width: 27px; height: 27px; font-size: 8px; }
+  .camera-frame, .opponent-stage { aspect-ratio: .8; }
+  .camera-placeholder { padding: 10px; text-align: center; font-size: 9px; }
+  .camera-icon { font-size: 31px; }
+  .camera-button { padding: 11px 8px; font-size: 10px; }
+  .permission-note { font-size: 9px; }
+  .gesture-guide { gap: 9px; }
+  .guide-item { gap: 4px; font-size: 8px; }
+}
